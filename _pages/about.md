@@ -22,6 +22,7 @@ My research aims at **making AIGC better with various methods**: post-training a
 
 <!-- - <span class="date-mono">[Jul. 2025]</span> [AADNet](https://ieeexplore.ieee.org/document/11343434) is accepted by IEEE SMC 2025! -->
 <!-- - <span class="date-mono">[Apr. 2025]</span> [StyleCraft](https://doi.org/10.1007/978-981-96-9866-0_20) is accepted by ICIC 2025! -->
+- <span class="date-mono">[Nov. 2026]</span> 🎉 [UniCharacter](https://tangc03.github.io/UniCharacter.github.io/) is accepted by **AAAI 2027**!
 - <span class="date-mono">[Sep. 2026]</span> 🎉 I have started my Ph.D. at the [School of Intelligence Science and Technology](https://sist.pku.edu.cn/), [Peking University](https://english.pku.edu.cn/)!
 - <span class="date-mono">[Jul. 2026]</span> 🎓 I received my B.S. degree in Intelligence Science and Technology from [Yuanpei College](https://yuanpei.pku.edu.cn/en/), [Peking University](https://english.pku.edu.cn/)!
 - <span class="date-mono">[Sep. 2025]</span> 💼 I joined Taobao and Tmall Group, Alibaba Inc. as a Research Intern!
