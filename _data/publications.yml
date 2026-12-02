@@ -4,14 +4,14 @@
 # Order in this file = display order on the homepage.
 
 - id: unicharacter
-  type: publication
+  type: preprint
   categories: [multimodal, generation]
   selected: true
   contribution: first
   title: "Towards Customized Multimodal Role-Play"
-  venue: "AAAI 2027"
-  year: 2027
-  badge: "AAAI 2027"
+  venue: "arXiv Preprint"
+  year: 2026
+  badge: "In Submission"
   image: "images/papers/UniCharacter.png"
   intro: "A two-stage framework (Unified-SFT + Character-GRPO) for customized multimodal role-play with cross-modal consistency, with the RoleScape-20 benchmark of 20 characters."
   intro_zh: "面向定制化多模态角色扮演的两阶段框架（Unified-SFT + Character-GRPO），保持跨模态一致性，并附 20 个角色的 RoleScape-20 基准。"

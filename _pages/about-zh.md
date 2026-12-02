@@ -18,7 +18,6 @@ author_profile: true
 
 ## 新闻 {#news}
 
-- <span class="date-mono">[2026.11]</span> 🎉 [UniCharacter](https://tangc03.github.io/UniCharacter.github.io/) 被 **AAAI 2027** 接收！
 - <span class="date-mono">[2026.09]</span> 🎉 入学[北京大学智能学院](https://sist.pku.edu.cn/)，开始博士阶段学习！
 - <span class="date-mono">[2026.07]</span> 🎓 于[北京大学元培学院](https://yuanpei.pku.edu.cn/)获智能科学与技术专业理学学士学位！
 - <span class="date-mono">[2025.09]</span> 💼 加入阿里巴巴淘天集团（Taobao and Tmall Group, Alibaba Inc.）担任研究实习生！
