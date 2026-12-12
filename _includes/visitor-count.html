@@ -13,7 +13,7 @@
     var valueEl = document.querySelector('[data-visitor-count-value]');
     var badge = document.querySelector('[data-visitor-badge]');
     if (!plate || !valueEl || !badge) return;
-    var FEED = 'https://raw.githubusercontent.com/Tangc03/Tangc03.github.io/visitor-stats/visitors.json';
+    var FEED = '{{ "/assets/data/visitors.json" | relative_url }}';
 
     function showBadge() {
       plate.hidden = true;
@@ -36,13 +36,16 @@
       requestAnimationFrame(step);
     }
 
-    fetch(FEED, { cache: 'no-store' })
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 4000) : null;
+    fetch(FEED, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.json(); })
       .then(function (d) {
+        if (timer) clearTimeout(timer);
         var n = Number(d && d.count);
         if (!Number.isFinite(n)) throw new Error('bad count');
         render(n, d && d.updated);
       })
-      .catch(showBadge);
+      .catch(function () { if (timer) clearTimeout(timer); showBadge(); });
   })();
 </script>

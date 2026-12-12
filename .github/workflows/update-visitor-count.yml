@@ -37,15 +37,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin visitor-stats --depth 1 2>/dev/null || true
-          B=$(git hash-object -w visitors.json)
-          TR=$(printf '100644 blob %s\tvisitors.json\n' "$B" | git mktree)
-          PARENT=""
-          if git cat-file -e refs/remotes/origin/visitor-stats^{commit} 2>/dev/null; then
-            PARENT="-p refs/remotes/origin/visitor-stats"
-          fi
-          CM=$(git commit-tree "$TR" $PARENT -m "Update visitor count snapshot")
-          git push origin "$CM:refs/heads/visitor-stats" --force
+          mkdir -p assets/data
+          mv visitors.json assets/data/visitors.json
+          git add assets/data/visitors.json
+          git commit -m "Update visitor count snapshot"
+          git push origin main
 
       - name: Note fetch failure
         if: steps.fetch.outcome != 'success'
