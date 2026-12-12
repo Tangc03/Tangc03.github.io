@@ -75,7 +75,11 @@
             {% if paper.links or paper.stars_repo %}
               <div class="publication-links">
                 {% for link in paper.links %}
-                  <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+                  {% if link.url and link.url != '' %}
+                    <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a>
+                  {% else %}
+                    <span class="publication-link--soon" aria-disabled="true">{{ link.label }}</span>
+                  {% endif %}
                 {% endfor %}
                 {% if paper.stars_repo %}
                   <a class="stars-pill" data-stars-repo="{{ paper.stars_repo }}" href="https://github.com/{{ paper.stars_repo }}" target="_blank" rel="noopener" aria-label="GitHub stars">Stars</a>
