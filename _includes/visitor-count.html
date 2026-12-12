@@ -1,0 +1,48 @@
+{% if page.lang == 'zh' %}{% assign vc_label = '总访客数' %}{% else %}{% assign vc_label = 'Total visitors' %}{% endif %}
+<div class="homepage-visitors__count">
+  <span class="visitor-count" data-visitor-count>
+    <span class="visitor-count__dot" aria-hidden="true"></span>
+    <span class="visitor-count__label">{{ vc_label }}</span>
+    <span class="visitor-count__value" data-visitor-count-value aria-live="polite">—</span>
+  </span>
+  <img class="visitor-count__pixel" data-visitor-badge data-label="{{ vc_label }}" src="https://visitor-badge.laobi.icu/badge?page_id=tangc03.github.io&amp;left_text={{ vc_label | url_encode }}" alt="">
+</div>
+<script>
+  (function () {
+    var plate = document.querySelector('[data-visitor-count]');
+    var valueEl = document.querySelector('[data-visitor-count-value]');
+    var badge = document.querySelector('[data-visitor-badge]');
+    if (!plate || !valueEl || !badge) return;
+    var FEED = 'https://raw.githubusercontent.com/Tangc03/Tangc03.github.io/visitor-stats/visitors.json';
+
+    function showBadge() {
+      plate.hidden = true;
+      badge.className = 'visitor-count-badge';
+      badge.alt = badge.getAttribute('data-label') || '';
+    }
+
+    function render(n, updated) {
+      if (updated) plate.title = 'Updated ' + updated;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { valueEl.textContent = n.toLocaleString(); return; }
+      var t0 = null, dur = 700;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var p = Math.min(1, (t - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        valueEl.textContent = Math.round(n * e).toLocaleString();
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    fetch(FEED, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.json(); })
+      .then(function (d) {
+        var n = Number(d && d.count);
+        if (!Number.isFinite(n)) throw new Error('bad count');
+        render(n, d && d.updated);
+      })
+      .catch(showBadge);
+  })();
+</script>

@@ -1,0 +1,53 @@
+name: Update visitor count
+
+on:
+  schedule:
+    # Hourly, offset from the scholar crawl so the two never overlap.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch visitor count
+        id: fetch
+        continue-on-error: true
+        run: |
+          curl -sf -m 30 "https://visitor-badge.laobi.icu/badge?page_id=tangc03.github.io" -o /tmp/badge.svg
+          python3 - <<'PY'
+          import re, json, datetime
+          svg = open('/tmp/badge.svg', encoding='utf-8').read()
+          nums = re.findall(r'<text[^>]*>(\d+)</text>', svg)
+          if not nums:
+              raise SystemExit('no count found in badge svg')
+          payload = {'count': int(nums[-1]), 'updated': datetime.datetime.utcnow().isoformat() + 'Z'}
+          with open('visitors.json', 'w', encoding='utf-8') as fh:
+              json.dump(payload, fh)
+          print('visitor count:', payload['count'])
+          PY
+
+      - name: Publish visitor snapshot
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin visitor-stats --depth 1 2>/dev/null || true
+          B=$(git hash-object -w visitors.json)
+          TR=$(printf '100644 blob %s\tvisitors.json\n' "$B" | git mktree)
+          PARENT=""
+          if git cat-file -e refs/remotes/origin/visitor-stats^{commit} 2>/dev/null; then
+            PARENT="-p refs/remotes/origin/visitor-stats"
+          fi
+          CM=$(git commit-tree "$TR" $PARENT -m "Update visitor count snapshot")
+          git push origin "$CM:refs/heads/visitor-stats" --force
+
+      - name: Note fetch failure
+        if: steps.fetch.outcome != 'success'
+        run: |
+          echo "::warning title=Visitor fetch failed::could not read the visitor badge; kept the previous snapshot"

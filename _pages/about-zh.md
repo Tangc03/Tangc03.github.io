@@ -105,9 +105,7 @@ author_profile: true
 ## 访客 {#visitors}
 
 <div class="homepage-visitors">
-  <div class="homepage-visitors__count">
-    <img class="visitor-count-badge" src="https://visitor-badge.laobi.icu/badge?page_id=tangc03.github.io&amp;left_text=%E6%80%BB%E8%AE%BF%E5%AE%A2%E6%95%B0" alt="总访客数" height="28">
-  </div>
+  {% include visitor-count.html %}
   <div class="homepage-visitors__map">
     <a class="visitor-map-fallback" href="https://whos.amung.us/stats/hxrxnj0uxt/" target="_blank" rel="noopener noreferrer"><img src="https://widgets.amung.us/mapbacks/classic.jpg" alt="世界地图" width="420" height="210"></a>
     <script id="_wauc3t">

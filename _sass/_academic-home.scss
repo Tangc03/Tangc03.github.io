@@ -1083,6 +1083,52 @@ body.academic-home::-webkit-scrollbar-thumb:hover {
   vertical-align: middle;
 }
 
+.visitor-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.95rem;
+  border: 1px solid #c9dbea;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.visitor-count__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #7a6ff0;
+  box-shadow: 0 0 0 3px rgba(122, 111, 240, 0.18);
+}
+
+.visitor-count__label {
+  font-family: var(--mono-home);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b7186;
+}
+
+.visitor-count__value {
+  font-family: var(--mono-home);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--site-navy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* Counting pixel: still loads (so each visit is counted) but stays invisible
+   unless the JSON feed fails and it becomes the fallback badge. */
+.visitor-count__pixel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .homepage-visitors__map {
   min-height: 150px;
   line-height: 0;
