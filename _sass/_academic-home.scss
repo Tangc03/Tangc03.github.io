@@ -1042,6 +1042,14 @@ body.academic-home::-webkit-scrollbar-thumb:hover {
   font-weight: 700;
 }
 
+.visitor-count-badge {
+  display: inline-block;
+  height: 28px;
+  width: auto;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
 .homepage-visitors__map {
   min-height: 150px;
   line-height: 0;
