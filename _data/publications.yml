@@ -76,6 +76,26 @@
     - label: Code
       url: "https://github.com/Ephemeral182/Empirical-Study-of-GPT-4o-Image-Gen"
 
+- id: boss
+  type: publication
+  categories: [generation]
+  selected: false
+  contribution: first
+  title: "When Does Test-Time Compute Help? Diversity-Preserving Search for Compositional Image Generation"
+  venue: "AAAI 2027"
+  year: 2027
+  badge: "AAAI 2027"
+  image: "images/papers/BOSS.png"
+  intro: "BOSS (Best-of-N with Suffix Search) scales test-time compute for autoregressive image generation while avoiding reward hacking and diversity collapse; Adaptive BOSS routes refinement to cut compute by 9-25%."
+  intro_zh: "BOSS（Best-of-N + 后缀搜索）为自回归图像生成扩展测试时算力，避免 reward hacking 与多样性坍塌；Adaptive BOSS 按需路由精炼，进一步节省 9–25% 算力。"
+  authors_html: >-
+    <a href="https://tangc03.github.io/"><strong>Chao Tang</strong></a>
+  links:
+    - label: Paper
+      url: "https://github.com/Tangc03/BOSS/blob/main/paper/paper.pdf"
+    - label: Code
+      url: "https://github.com/Tangc03/BOSS"
+
 - id: stylecraft
   type: publication
   categories: [generation]
