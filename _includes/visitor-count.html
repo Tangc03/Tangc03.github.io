@@ -23,8 +23,9 @@
 
     function render(n, updated) {
       if (updated) plate.title = 'Updated ' + updated;
+      valueEl.textContent = n.toLocaleString();
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { valueEl.textContent = n.toLocaleString(); return; }
+      if (reduce || document.visibilityState !== 'visible') return;
       var t0 = null, dur = 700;
       function step(t) {
         if (t0 === null) t0 = t;
