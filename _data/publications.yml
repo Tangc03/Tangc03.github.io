@@ -13,7 +13,7 @@
   year: 2026
   badge: "In Submission"
   image: "images/papers/CoTAG.png"
-  wide_teaser: true
+  teaser_fit: contain
   intro: "CoTAG post-trains visual autoregressive generators entirely in native code space: Code-Space GRPO with distilled code reward models plus Code-Space MOPD multi-teacher distillation remove the pixel-rendering bottleneck for a 3.9x RL training speedup."
   intro_zh: "CoTAG 在原生代码空间中对视觉自回归生成模型做后训练：Code-Space GRPO（蒸馏代码奖励模型）与 Code-Space MOPD 多教师在线蒸馏去除像素渲染瓶颈，RL 训练提速 3.9 倍。"
   authors_html: >-
