@@ -555,6 +555,23 @@ body.academic-home::-webkit-scrollbar-thumb:hover {
   object-fit: cover;
 }
 
+/* Ultra-wide teasers: stack above the text at full card width and keep their
+   native aspect so the whole figure stays visible instead of being cropped. */
+.publication-card--wide-teaser {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.publication-card--wide-teaser .publication-media-wrap {
+  aspect-ratio: auto;
+  max-width: none;
+}
+
+.publication-card--wide-teaser .publication-teaser {
+  height: auto;
+  object-fit: contain;
+}
+
 .publication-badge {
   position: absolute;
   top: 0.7rem;

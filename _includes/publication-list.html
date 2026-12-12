@@ -35,7 +35,7 @@
   <ol class="bibliography">
     {% for paper in site.data.publications %}
       <li class="publication-item{% if paper.selected %} is-selected{% endif %}" data-topic="{{ paper.categories | join: ' ' }}" data-selected="{{ paper.selected }}" data-title="{{ paper.title }}"{% if paper.scholar_id %} data-scholar-id="{{ paper.scholar_id }}"{% endif %}>
-        <article class="publication-card">
+        <article class="publication-card{% if paper.wide_teaser %} publication-card--wide-teaser{% endif %}">
           <div class="publication-media-wrap">
             {% if paper.badge %}<span class="publication-badge">{{ paper.badge }}</span>{% endif %}
             <img class="publication-teaser" src="{{ paper.image | relative_url }}" alt="Teaser for {{ paper.title }}">
