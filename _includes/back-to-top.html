@@ -12,10 +12,8 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     var THRESHOLD = 360;
     var visible = false;
-    var scheduled = false;
 
     function apply() {
-      scheduled = false;
       var show = (window.pageYOffset || document.documentElement.scrollTop) > THRESHOLD;
       if (show === visible) return;
       visible = show;
@@ -29,15 +27,11 @@
       }
     }
 
-    function schedule() {
-      if (!scheduled) {
-        scheduled = true;
-        window.requestAnimationFrame(apply);
-      }
-    }
-
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    // The check is a single offset read plus an early return, so it can run
+    // straight from the (passive) scroll event -- no rAF, which stays paused
+    // while the tab is hidden.
+    window.addEventListener('scroll', apply, { passive: true });
+    window.addEventListener('resize', apply);
     apply();
 
     btn.addEventListener('click', function () {
