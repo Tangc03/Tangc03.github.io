@@ -1,0 +1,55 @@
+{% if page.lang == 'zh' %}{% assign btt_label = '回到顶部' %}{% else %}{% assign btt_label = 'Back to top' %}{% endif %}
+<button type="button" class="back-to-top" data-back-to-top aria-label="{{ btt_label }}" title="{{ btt_label }}" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="M12 19V5"></path>
+    <path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+<script>
+  (function () {
+    var btn = document.querySelector('[data-back-to-top]');
+    if (!btn) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    var THRESHOLD = 360;
+    var visible = false;
+    var scheduled = false;
+
+    function apply() {
+      scheduled = false;
+      var show = (window.pageYOffset || document.documentElement.scrollTop) > THRESHOLD;
+      if (show === visible) return;
+      visible = show;
+      btn.classList.toggle('is-visible', show);
+      if (show) {
+        btn.removeAttribute('aria-hidden');
+        btn.removeAttribute('tabindex');
+      } else {
+        btn.setAttribute('aria-hidden', 'true');
+        btn.setAttribute('tabindex', '-1');
+      }
+    }
+
+    function schedule() {
+      if (!scheduled) {
+        scheduled = true;
+        window.requestAnimationFrame(apply);
+      }
+    }
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    apply();
+
+    btn.addEventListener('click', function () {
+      var smooth = !(reduce && reduce.matches);
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: smooth ? 'smooth' : 'auto' });
+      } catch (err) {
+        window.scrollTo(0, 0);
+      }
+      // The button disappears at the top; drop focus so keyboard users
+      // continue tabbing from the start of the document.
+      btn.blur();
+    });
+  })();
+</script>
