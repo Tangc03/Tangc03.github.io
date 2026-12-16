@@ -25,8 +25,8 @@
       url: "https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG"
     - label: Model
       url: "https://huggingface.co/Tangc03/CoTAG"
-    - label: "Paper · Coming Soon"
-      url: ""
+    - label: Paper
+      url: "https://arxiv.org/abs/2612.20154"
 
 - id: unicharacter
   type: publication
