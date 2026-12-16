@@ -19,14 +19,14 @@
   authors_html: >-
     <a href="https://tangc03.github.io/"><strong>Chao Tang</strong></a>, <a href="https://tyfeld.github.io/">Ye Tian</a>, <a href="https://github.com/Shi-qingyu">Qingyu Shi</a>, Yueyi Sun, <a href="https://owen18.github.io/">Tian Ye</a>, <a href="https://jianzongwu.github.io/">Jianzong Wu</a>, Wanggui He, Mushui Liu, Aixi Zhang, Jason Li, Hao Jiang, <a href="https://scholar.google.com/citations?user=T4gqdPkAAAAJ&hl=zh-CN">Yunhai Tong</a>
   links:
+    - label: Paper
+      url: "https://arxiv.org/abs/2612.20154"
     - label: Project
       url: "https://tangc03.github.io/CoTAG.github.io/"
     - label: Code
       url: "https://github.com/Multimedia-Semantic-Analytics-Lab/CoTAG"
     - label: Model
       url: "https://huggingface.co/Tangc03/CoTAG"
-    - label: Paper
-      url: "https://arxiv.org/abs/2612.20154"
 
 - id: unicharacter
   type: publication
